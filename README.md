@@ -10,10 +10,17 @@ The real scikit-learn model is added in Deliverable 3.
 All data used is synthetic.
 
 # 1. Install
+Needs Python 3.10 or newer 
+
+```bash
+pip install -r requirements.txt
+```
 
 # 2. Run
 
+```bash
 python app.py
+```
 
 Open <http://127.0.0.1:5000> in a browser. 
 The app has 4 pages:
@@ -26,10 +33,11 @@ The app has 4 pages:
 
 # 3. Test
 
+```bash
 pytest
+```
 
-
-All 23 tests should pass 
+All tests should pass 
 
 # Project Structure 
 Project structure (matches the D1 architecture diagram)
@@ -49,8 +57,10 @@ data/	                                            Synthetic sales, stock and pro
 tests/	                                            pytest tests, one file per component
 
 
-# Risk Rule: a product is High risk if predicted 3-day demand is more than current stock.
-# Reorder Rule: predicted demand minus current stock, rounded up and not below 0.
+# Risk Rule:
+A product is High risk if predicted 3-day demand is more than current stock.
+# Reorder Rule:
+Predicted demand minus current stock, rounded up and not below 0.
 
 # Swapping out the mock for the real model - Deliverable 3 
 1. Finish SklearnForecaster.forecast() in SmartShelf/forecasting/ml_forecaster.py
