@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <h2>Dashboard</h2>
+
+  <div class="cards">
+    <div class="card"><div class="label">TOTAL PRODUCTS</div><div class="value">{{ rows|length }}</div></div>
+    <div class="card"><div class="label">PRODUCTS AT RISK</div><div class="value">{{ at_risk|length }}</div></div>
+  </div>
+
+  <div class="panel">
+    Sample sales and stock data loaded<br>
+    <a class="button" href="/inventory">View Inventory</a>
+  </div>
+
+  <h3>Products Needing Attention</h3>
+  {% if at_risk %}
+    <table>
+      <tr><th>Product</th><th>Current stock</th><th>Risk</th></tr>
+      {% for r in at_risk %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.current_stock }}</td>
+        <td class="{{ r.risk }}">{{ r.risk }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% elif not errors %}
+    <p>No products are at risk of running out.</p>
+  {% endif %}
+{% endblock %}

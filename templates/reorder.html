@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Reorder{% endblock %}
+{% block content %}
+  <h2>Reorder Recommendations</h2>
+  {% if rows %}
+    <table>
+      <tr><th>Product</th><th>Reorder quantity</th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.reorder_quantity }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% elif not errors %}
+    <p>No products need reordering right now.</p>
+  {% endif %}
+
+  <!-- Supplier ordering is manual (D1): SmartShelf only suggests -->
+  <div class="notice">Review recommendations before placing orders.</div>
+{% endblock %}

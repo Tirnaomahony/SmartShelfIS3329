@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Forecast{% endblock %}
+{% block content %}
+  <h2>3-Day Demand Forecast</h2>
+  <p class="subtitle">Forecast based on preloaded previous sales data</p>
+
+  <a class="button" href="/forecast?generate=1">Generate Forecast</a>
+
+  {% if generated and rows %}
+    <!-- Transparency (D1 ethical risk): tell the user these are estimates -->
+    <div class="notice">
+      Predicted demand is an AI-generated estimate. Please check it against your
+      own knowledge of the shop before placing an order.
+    </div>
+    <table>
+      <tr><th>Product</th><th>Predicted demand (3 days)</th><th>Current stock</th><th>Risk</th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.predicted_demand }}</td>
+        <td>{{ r.current_stock }}</td>
+        <td class="{{ r.risk }}">{{ r.risk }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+  <h2>Inventory</h2>
+  {% if rows %}
+    <table>
+      <tr><th>Product</th><th>Category</th><th>Current stock</th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.category }}</td>
+        <td>{{ r.current_stock }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endblock %}

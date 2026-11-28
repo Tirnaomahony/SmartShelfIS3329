@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartShelf - {% block title %}{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+    nav { background: #1f4e79; padding: 14px 24px; }
+    nav .brand { color: white; font-weight: bold; font-size: 18px; margin-right: 28px; }
+    nav a { color: white; text-decoration: none; margin-right: 8px; padding: 6px 12px; border-radius: 6px; }
+    nav a.active { background: white; color: #1f4e79; font-weight: bold; }
+    main { padding: 24px; max-width: 1000px; }
+    .subtitle { color: #555; margin-top: -8px; }
+    .notice { background: #fff8e1; border-left: 4px solid #f0b400; padding: 10px 14px; margin: 16px 0; }
+    .error { background: #fdecea; border-left: 4px solid #c62828; padding: 10px 14px; margin-bottom: 16px; }
+    .cards { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px 24px; min-width: 180px; text-align: center; }
+    .card .label { font-weight: bold; font-size: 14px; color: #555; }
+    .card .value { font-size: 32px; font-weight: bold; margin-top: 6px; }
+    .panel { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 24px; }
+    .button { display: inline-block; background: #1f4e79; color: white; text-decoration: none; padding: 10px 18px; border-radius: 6px; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; background: white; margin: 16px 0; }
+    th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #e8eef5; }
+    .High { color: #c62828; font-weight: bold; }
+    .Low { color: #2e7d32; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">SmartShelf</span>
+    <a href="/" class="{{ 'active' if page == 'dashboard' }}">Dashboard</a>
+    <a href="/inventory" class="{{ 'active' if page == 'inventory' }}">Inventory</a>
+    <a href="/forecast" class="{{ 'active' if page == 'forecast' }}">Forecast</a>
+    <a href="/reorder" class="{{ 'active' if page == 'reorder' }}">Reorder</a>
+  </nav>
+
+  <main>
+    {% if errors %}
+      <!-- Data validation (D1 operational risk): show errors instead of a forecast -->
+      <div class="error">
+        <strong>The data could not be processed, so no forecast was generated:</strong>
+        <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
