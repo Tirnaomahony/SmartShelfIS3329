@@ -2,7 +2,7 @@ import pandas as pd
 
 REQUIRED_COLUMNS = {
     "products": ["product_id", "name", "category"],
-    "sales": ["date", "product_id""units_sold"],
+    "sales": ["date", "product_id", "units_sold"],
     "stock": ["product_id", "current_stock"]
 }
 
@@ -22,7 +22,7 @@ class DataProcessor:
             if table.isnull().values.any():
                 errors.append(f"Table {table_name} contains missing values")
 
-        units = pd.to_numeric(sales, errors="coerce")
+        units = pd.to_numeric(sales["units_sold"], errors="coerce")
         if units.isnull().any() or (units < 0 ).any():
             errors.append("sales: units_sold must be a number of 0 or more")
 
