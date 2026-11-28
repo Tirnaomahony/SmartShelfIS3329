@@ -1,11 +1,4 @@
-"""
-API Gateway component.
 
-Target design: a separate API gateway routing requests to microservices.
-Prototype:     Flask routes in one application (Simplified).
-
-Run with:  python app.py   then open http://127.0.0.1:5000
-"""
 import traceback
 
 from flask import Flask, jsonify, render_template, request
@@ -21,7 +14,7 @@ def create_app(pipeline=None):
         try:
             return app.config["PIPELINE"].run(days=3)
         except Exception:
-            traceback.print_exc()  # show the real error in the terminal
+            traceback.print_exc()
             return {"errors": ["The forecast could not be generated. Please try again later."],
                     "rows": []}
 
