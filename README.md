@@ -69,3 +69,6 @@ Predicted demand minus current stock, rounded up and not below 0.
 # Notes
 - No passwords are used
 - No real personal or shop data was used - all synthetic data.  
+
+# AI
+Ai was used in this project. See the GenAI Declaration in the technical Document. 
