@@ -75,3 +75,7 @@ Ai was used in this project. See the GenAI Declaration in the technical Document
 
 # Repository
 https://github.com/Tirnaomahony/SmartShelfIS3329
+
+# Technical Document 
+see 'SmartShelf_technical_document.pdf' in the zipped file.
+
