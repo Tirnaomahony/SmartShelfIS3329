@@ -72,3 +72,6 @@ Predicted demand minus current stock, rounded up and not below 0.
 
 # AI
 Ai was used in this project. See the GenAI Declaration in the technical Document. 
+
+# Repository
+https://github.com/Tirnaomahony/SmartShelfIS3329
