@@ -26,6 +26,10 @@ class DataProcessor:
         if units.isnull().any() or (units < 0 ).any():
             errors.append("sales: units_sold must be a number of 0 or more")
 
+        dates = pd.to_datetime(sales["date"], format="%Y-%m-%d", errors="coerce")
+        if dates.isnull().any():
+            errors.append(f"sales: every date must a real date")
+
         stock_quality = pd.to_numeric(stock["current_stock"], errors="coerce")
         if stock_quality.isnull().any() or (stock_quality < 0 ).any():
             errors.append("stock: current_stock must be a number of 0 or more")
