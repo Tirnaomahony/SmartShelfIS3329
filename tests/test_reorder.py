@@ -14,3 +14,4 @@ def test_reorder_never_negative():
 def test_reorder_rounded_up():
     #need 10.5, have 0, order 11 as you can't order a half unit 
     assert ReorderService().suggest(predicted_demand=10.5, current_stock=0) == 11
+
