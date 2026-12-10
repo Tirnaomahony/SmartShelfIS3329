@@ -3,6 +3,7 @@ import traceback
 
 from flask import Flask, jsonify, render_template, request
 
+
 from smartshelf.pipeline import ForecastPipeline
 
 
@@ -16,7 +17,11 @@ def create_app(pipeline=None):
         except Exception:
             traceback.print_exc()
             return {"errors": ["The forecast could not be generated. Please try again later."],
-                    "rows": []}
+                    "rows": [], "source": None, "warning": None}
+
+        def page (template, name, result):
+            return render_template(template, page=name, errors=result["errors"],warning=result.get("warning"), source=result.get("source"))
+
 
     @app.route("/")
     def dashboard():
@@ -56,3 +61,4 @@ def create_app(pipeline=None):
 
 if __name__ == "__main__":
     create_app().run(debug=True)
+
