@@ -24,6 +24,8 @@
     th { background: #e8eef5; }
     .High { color: #c62828; font-weight: bold; }
     .Low { color: #2e7d32; }
+    .demo { background: #f1e3fb; border-left: 4px solid #8a3fbf; padding: 10px 14px; margin-bottom: 16px; }
+    .source { color: #555; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -44,7 +46,17 @@
       </div>
     {% endif %}
 
+    {% if demo %}
+      <div class="demo">Demo mode: {{ demo }}. <a href="{{ request.path }}">Back to normal</a></div>
+    {% endif %}
+
+    {% if warning %}
+      <!-- AI failure handling (D3): the user is told when the backup forecast is used -->
+      <div class="notice"><strong>&#9888; {{ warning }}</strong></div>
+    {% endif %}
+
     {% block content %}{% endblock %}
   </main>
 </body>
 </html>
+

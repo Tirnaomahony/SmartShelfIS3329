@@ -4,7 +4,7 @@
   <h2>3-Day Demand Forecast</h2>
   <p class="subtitle">Forecast based on preloaded previous sales data</p>
 
-  <a class="button" href="/forecast?generate=1">Generate Forecast</a>
+  <a class="button" href="/forecast?generate=1{{ '&demo=' ~ demo if demo }}">Generate Forecast</a>
 
   {% if generated and rows %}
     <!-- Transparency (D1 ethical risk): tell the user these are estimates -->
@@ -12,6 +12,7 @@
       Predicted demand is an AI-generated estimate. Please check it against your
       own knowledge of the shop before placing an order.
     </div>
+    <p class="source">Forecast source: <strong>{{ source }}</strong></p>
     <table>
       <tr><th>Product</th><th>Predicted demand (3 days)</th><th>Current stock</th><th>Risk</th></tr>
       {% for r in rows %}
