@@ -41,7 +41,9 @@ class ForecastPipeline:
             })
 
         rows.sort(key=lambda r: r["risk"] !="High")
-        return {"errors": [], "rows": rows}
+        return {"errors": [], "rows": rows,
+                "source": getattr(self.forecaster, "source", None),
+                "warning": getattr(self.forecaster, "warning", None),}
 
 
 
