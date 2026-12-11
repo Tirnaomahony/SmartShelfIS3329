@@ -5,7 +5,7 @@ from pathlib import Path
 
 random.seed(42)
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent[1] / "data"
 
 PRODUCTS = [
     ("P001", "Milk", "Dairy", 30, 70),
@@ -18,8 +18,11 @@ PRODUCTS = [
     ("P008", "Cereal", "Ambient", 4, 25)
 ]
 
-START = date(2026, 10,1)
-DAYS = 28
+WEEKDAY_EFFECT = [0.8, 0.8, 0.9, 1.0, 1.25, 1.4, 1.1]
+
+
+START = date(2026, 8,6)
+DAYS = 120
 
 def main():
     DATA_DIR.mkdir(exist_ok=True)
@@ -36,14 +39,16 @@ def main():
         for pid, name, cat in PRODUCTS:
             w.writerow([pid, name, cat])
 
-    with open(DATA_DIR / "sales.csv", "w", newline="") as f:
+    with (open(DATA_DIR / "sales.csv", "w", newline="") as f):
         w = csv.writer(f)
         w.writerow(["date","product_id", "units_sold"])
         for day in range(DAYS):
             d = START + timedelta(days=day)
-            weekend = d.weekday() >= 5
+            growth = 1 + 0.002 * day
+
             for pid, _, _, avg, _ in PRODUCTS:
-                units = avg * (1.3 if weekend else 1.0) + random.randint(-3, 3)
+                mean = avg * WEEKDAY_EFFECT[d.weekday()] * growth
+                units = random.guass(mean, mean * 0.12)
                 w.writerow([d.isoformat(), pid, max(0, round(units))])
 
     print("Synthetic data written", DATA_DIR)
