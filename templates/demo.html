@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Demo{% endblock %}
+{% block content %}
+  <h2>Demo: how SmartShelf handles problems</h2>
+  <p class="subtitle">Each button triggers a problem on purpose to show the app stays safe.</p>
+
+  <a class="button" href="/demo?mode=bad_data">Bad data</a>
+  <a class="button" href="/demo?mode=ai_crash">AI crash</a>
+  <a class="button" href="/demo?mode=ai_nonsense">AI nonsense</a>
+
+  {% for e in errors %}
+    <div class="error">{{ e }}</div>
+  {% endfor %}
+  {% for w in warnings %}
+    <div class="notice">{{ w }}</div>
+  {% endfor %}
+
+  {% if rows %}
+    <p class="source">Forecast source: <strong>{{ source }}</strong></p>
+    <table>
+      <tr><th>Product</th><th>Predicted demand (3 days)</th><th>Current stock</th><th>Risk</th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.predicted_demand }}</td>
+        <td>{{ r.current_stock }}</td>
+        <td class="{{ r.risk }}">{{ r.risk }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endblock %}
