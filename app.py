@@ -2,7 +2,7 @@
 import traceback
 
 from flask import Flask, jsonify, render_template, request
-
+from demo import run_demo, fallback_rows
 
 from smartshelf.pipeline import ForecastPipeline
 
@@ -15,11 +15,11 @@ def create_app(pipeline=None):
         try:
             return app.config["PIPELINE"].run(days=3)
         except Exception:
-            traceback.print_exc()
+            app.logger.exception("AI forecast failed")
             return {"errors": ["The forecast could not be generated. Please try again later."],
-                    "rows": [], "source": None, "warning": None}
+                    "rows": [], "source": None, "warnings": None}
 
-        def page (template, name, result):
+    def page (template, name, result):
             return render_template(template, page=name, errors=result["errors"],warning=result.get("warning"), source=result.get("source"))
 
 
@@ -39,10 +39,25 @@ def create_app(pipeline=None):
     @app.route("/forecast")
     def forecast():
         generated = request.args.get("generate") == "1"
-        result = run_pipeline() if generated else {"rows": [], "errors": []}
-        return render_template("forecast.html", page="forecast", generated=generated,
-                               rows=result["rows"], errors=result["errors"])
+        demo = request.args.get("demo", "")
 
+        if generated and demo:
+            result = run_demo(demo)
+        elif generated:
+            result = run_pipeline()
+            result.setdefault("source", "AI model")
+        else:
+            result = {"rows": [], "errors": []}
+        return render_template("forecast.html", page= "forecast", generated= generated, rows=result["rows"], errors=result["errors"],
+                               warning=result.get("warning",[]),warnings=result.get("warnings", []), source=result.get("source",""))
+
+    @app.route("/demo")
+    def demo():
+        mode = request.args.get("mode", "")
+        result = run_demo(mode) if mode else {"rows": [], "errors": [], "warnings": [], "source": ""}
+        return render_template("demo.html", page="demo", mode=mode,
+                               rows=result["rows"], errors=result["errors"],
+                               warnings=result["warnings"], source=result["source"])
     @app.route("/reorder")
     def reorder():
         result = run_pipeline()
