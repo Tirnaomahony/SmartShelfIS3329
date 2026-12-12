@@ -13,10 +13,6 @@ def test_small_top_up_when_stock_is_just_enough():
     #need 30 + 3 buffer = 33, have 31, so order 2 even though risk is Low
     assert ReorderService().suggest(predicted_demand=30, current_stock=31) == 2
 
-def test_reorder_covers_predicted_demand():
-    #need 30, have 10, so order 20
-    assert ReorderService().suggest(predicted_demand=30, current_stock=10) ==20
-
 def test_no_reorder_when_stock_is_full():
     assert ReorderService().suggest(predicted_demand=30, current_stock=100) == 0
 

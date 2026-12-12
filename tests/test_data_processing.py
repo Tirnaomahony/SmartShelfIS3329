@@ -3,7 +3,7 @@ from smartshelf.data_processing import DataProcessor
 
 processor = DataProcessor()
 
-def test_valid_data_has_no_erros(products, sales, stock):
+def test_valid_data_has_no_errors(products, sales, stock):
     assert processor.validate(products, sales, stock) == []
 
 def test_missing_value(products, sales, stock):
