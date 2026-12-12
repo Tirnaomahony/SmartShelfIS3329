@@ -2,12 +2,23 @@
 {% block title %}Forecast{% endblock %}
 {% block content %}
   <h2>3-Day Demand Forecast</h2>
+
+  {% for e in errors %}
+    <div class="error"> {{e}}</div>
+  {% endfor %}
+  {% for w in warnings %}
+  <div class="notice">{{w}}</div>
+  {% endfor %}
+  {% if warning %}
+    <div class="notice">{{warning}}</div>
+  {% endif %}
+
   <p class="subtitle">Forecast based on preloaded previous sales data</p>
 
   <a class="button" href="/forecast?generate=1{{ '&demo=' ~ demo if demo }}">Generate Forecast</a>
 
+
   {% if generated and rows %}
-    <!-- Transparency (D1 ethical risk): tell the user these are estimates -->
     <div class="notice">
       Predicted demand is an AI-generated estimate. Please check it against your
       own knowledge of the shop before placing an order.

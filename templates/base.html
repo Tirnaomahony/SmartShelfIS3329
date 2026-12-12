@@ -35,12 +35,12 @@
     <a href="/inventory" class="{{ 'active' if page == 'inventory' }}">Inventory</a>
     <a href="/forecast" class="{{ 'active' if page == 'forecast' }}">Forecast</a>
     <a href="/reorder" class="{{ 'active' if page == 'reorder' }}">Reorder</a>
+    <a href="/demo" class="{{ 'active' if page == 'demo' else '' }}">Demo</a>
   </nav>
 
   <main>
     {% if errors %}
-      <!-- Data validation (D1 operational risk): show errors instead of a forecast -->
-      <div class="error">
+       <div class="error">
         <strong>The data could not be processed, so no forecast was generated:</strong>
         <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
       </div>
@@ -51,7 +51,7 @@
     {% endif %}
 
     {% if warning %}
-      <!-- AI failure handling (D3): the user is told when the backup forecast is used -->
+
       <div class="notice"><strong>&#9888; {{ warning }}</strong></div>
     {% endif %}
 
