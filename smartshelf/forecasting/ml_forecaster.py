@@ -7,8 +7,8 @@ from .interface import DemandForecaster
 
 def make_features(units, dates):
     x, y = [], []
-    for i in range(7, len(units)):
-        x.append([dates[i].dayofweek, np.mean(units[i - 7]), units[i - 7]])
+    for i in range(7,len(units)):
+        x.append([dates[i].dayofweek, np.mean(units[i - 7:i]), units[i - 7]])
         y.append(units[i])
     return x, y
 
@@ -18,7 +18,7 @@ class SklearnForecaster(DemandForecaster):
         for product_id, rows in sales.groupby('product_id'):
             rows = rows.sort_values("date")
             units = [float(u) for u in rows['units_sold']]
-            dates = list(rows["daye"])
+            dates = list(rows["date"])
 
             x, y = make_features(units, dates)
             model = RandomForestRegressor(n_estimators=100, random_state=0)
