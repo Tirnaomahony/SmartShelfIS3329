@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/tirnaomahony/PycharmProjects/flask 15/09/16/09/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/tirnaomahony/Desktop/SmartShelf IS3329
+collecting ... collected 29 items
+
+tests/test_app.py::test_pipeline_end_to_end PASSED                       [  3%]
+tests/test_app.py::test_pipeline_stops_on_bad_data PASSED                [  6%]
+tests/test_app.py::test_dashboard_with_real_data PASSED                  [ 10%]
+tests/test_app.py::test_api_return_json PASSED                           [ 13%]
+tests/test_app.py::test_app_does_not_crash_when_ai_fails PASSED          [ 17%]
+tests/test_app.py::test_forecast_page_uses_ai_model PASSED               [ 20%]
+tests/test_app.py::test_reorder_page_lists_products_and_review_notice PASSED [ 24%]
+tests/test_app.py::test_demo_bad_data_shows_errors_not_forecast PASSED   [ 27%]
+tests/test_app.py::test_demo_ai_crash_falls_back_and_warns PASSED        [ 31%]
+tests/test_app.py::test_demo_ai_nonsense_is_not_shown PASSED             [ 34%]
+tests/test_data_processing.py::test_valid_data_has_no_errors PASSED      [ 37%]
+tests/test_data_processing.py::test_missing_value PASSED                 [ 41%]
+tests/test_data_processing.py::test_negative_value PASSED                [ 44%]
+tests/test_data_processing.py::test_missing_column_is_reported PASSED    [ 48%]
+tests/test_data_storage.py::test_load_all_csv_files PASSED               [ 51%]
+tests/test_data_storage.py::test_preloaded_data_is_not_empty PASSED      [ 55%]
+tests/test_forecasting.py::test_mock_forecast_is_average_times_days PASSED [ 58%]
+tests/test_forecasting.py::test_forecast_return_one_value_per_product PASSED [ 62%]
+tests/test_forecasting.py::test_mock_give_same_answer PASSED             [ 65%]
+tests/test_forecasting.py::test_ml_forecaster_returns_forecast PASSED    [ 68%]
+tests/test_reorder.py::test_reorder_covers_predicted_demand_plus_buffer PASSED [ 72%]
+tests/test_reorder.py::test_reorder_without_buffer PASSED                [ 75%]
+tests/test_reorder.py::test_small_top_up_when_stock_is_just_enough PASSED [ 79%]
+tests/test_reorder.py::test_no_reorder_when_stock_is_full PASSED         [ 82%]
+tests/test_reorder.py::test_reorder_never_negative PASSED                [ 86%]
+tests/test_reorder.py::test_reorder_rounded_up PASSED                    [ 89%]
+tests/test_stock_risk.py::test_not_enough_stock_is_high_risk PASSED      [ 93%]
+tests/test_stock_risk.py::test_enough_stock_is_low_risk PASSED           [ 96%]
+tests/test_stock_risk.py::test_zero_stock_is_high_risk PASSED            [100%]
+
+=============================== warnings summary ===============================
+tests/test_app.py: 3616 warnings
+tests/test_forecasting.py: 106 warnings
+  /Users/tirnaomahony/Desktop/SmartShelf IS3329/smartshelf/forecasting/ml_forecaster.py:11: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+    x.append([dates[i].dayofweek, np.mean(units[i - 7:i]), units[i - 7]])
+
+tests/test_app.py: 96 warnings
+tests/test_forecasting.py: 6 warnings
+  /Users/tirnaomahony/Desktop/SmartShelf IS3329/smartshelf/forecasting/ml_forecaster.py:31: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+    prediction = float(model.predict([[next_date.dayofweek, np.mean(units[-7]), units[-7]]])[0])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 29 passed, 3824 warnings in 18.26s ======================
