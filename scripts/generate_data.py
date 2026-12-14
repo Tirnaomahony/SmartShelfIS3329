@@ -20,7 +20,6 @@ PRODUCTS = [
 
 WEEKDAY_EFFECT = [0.8, 0.8, 0.9, 1.0, 1.25, 1.4, 1.1]
 
-
 START = date(2026, 8,6)
 DAYS = 120
 

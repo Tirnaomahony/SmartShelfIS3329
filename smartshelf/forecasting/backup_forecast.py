@@ -18,12 +18,12 @@ class BackupForecast(DemandForecaster):
     def forecast(self, sales:pd.DataFrame, days: int = 3) -> dict[str, float]:
         shortest = sales.groupby("product_id")["date"].nunique().min()
         if shortest < MIN_HISTORY_DAYS:
-            return self._use_backup(sales, days, f"Only {shortest} days of sales history" f"(The AI model needs {MIN_HISTORY_DAYS}).")
+            return self.use_backup(sales, days, f"Only {shortest} days of sales history" f"(The AI model needs {MIN_HISTORY_DAYS}).")
         try:
             result = self.primary.forecast(sales, days)
         except Exception:
             return self.use_backup(sales, days, "The AI forecast failed")
-        if not self._looks_sensible(result, sales, days):
+        if not self.looks_sensible(result, sales, days):
             return self.use_backup(sales, days, "the AI forecast was not realistic, so it was not used")
 
         self.source, self.warning = "AI model", None
